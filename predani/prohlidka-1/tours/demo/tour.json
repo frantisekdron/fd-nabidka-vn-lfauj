@@ -1,6 +1,6 @@
 {
  "version": 1,
- "title": "Řadový dům 4+kk – Na Vinici, Valtice · jednotka 1",
+ "title": "Rodinný byt 4+kk – Na Vinici, Valtice · byt 1",
  "source": "demo",
  "units": "m",
  "spawn": {
@@ -190,7 +190,7 @@
    ],
    "yaw": 90,
    "roomId": "terasa",
-   "caption": "Terasa ze zámkové dlažby a zahrada jednotky.",
+   "caption": "Terasa ze zámkové dlažby a zahrada bytu.",
    "dwellS": 6,
    "pitch": -2
   }
@@ -325,7 +325,7 @@
     4
    ],
    "title": "Zahrada a terasa",
-   "text": "Model podle výkresů (projektová dokumentace) – dům se teprve bude stavět, fotky zatím nejsou. Terasa ze zámkové dlažby před obývacím pokojem, zahrada jednotky asi 115 m² (obrys v prohlídce je orientační).",
+   "text": "Model podle výkresů (projektová dokumentace) – dům se teprve bude stavět, fotky zatím nejsou. Terasa ze zámkové dlažby před obývacím pokojem, zahrada bytu asi 115 m² (obrys v prohlídce je orientační).",
    "kind": "info"
   }
  ],
@@ -2186,7 +2186,7 @@
   "screens": [
    {
     "id": "tv-obyvak",
-    "title": "Na Vinici · jednotka 1",
+    "title": "Na Vinici · byt 1",
     "program": "mix",
     "roomId": "obyvak",
     "x": 0.45,
@@ -2966,7 +2966,7 @@
   "url": "lightmap/lightmap.json"
  },
  "listing": {
-  "headline": "Řadový dům 4+kk · Valtice – Na Vinici · jednotka 1",
+  "headline": "Rodinný byt 4+kk · Valtice – Na Vinici · byt 1",
   "facts": [
    {
     "label": "Dispozice",
@@ -3012,18 +3012,18 @@
    "Tři pokoje v 1. NP",
    "Podlahové vytápění"
   ],
-  "description": "Krajní jednotka novostavby tří řadových domů Na Vinici ve Valticích. Z ulice se vchází do 1. NP se zádveřím, WC a třemi pokoji pod šikmou střechou. Točité schodiště vede do 1. PP s obývacím pokojem, jídelnou a kuchyní, koupelnou, technickou místností a skladem; prosklená stěna otevírá obývák na terasu a zahradu. Prohlídka je 3D model podle projektové dokumentace – zařízení je jen ilustrační.",
+  "description": "Krajní byt novostavby tří rodinných bytů Na Vinici ve Valticích. Z ulice se vchází do 1. NP se zádveřím, WC a třemi pokoji pod šikmou střechou. Točité schodiště vede do 1. PP s obývacím pokojem, jídelnou a kuchyní, koupelnou, technickou místností a skladem; prosklená stěna otevírá obývák na terasu a zahradu. Prohlídka je 3D model podle projektové dokumentace – zařízení je jen ilustrační.",
   "location": {
    "label": "Valtice – Na Vinici",
    "nearby": [],
-   "source": "Lokalita bez přesné adresy. Údaje podle projektové dokumentace a karty jednotky (11/2026)."
+   "source": "Lokalita bez přesné adresy. Údaje podle projektové dokumentace a karty bytu (11/2026)."
   },
-  "source": "Údaje podle projektové dokumentace DSP a karty jednotky (listopad 2026). Plochy místností jsou orientační podle půdorysu.",
+  "source": "Údaje podle projektové dokumentace DSP a karty bytu (listopad 2026). Plochy místností jsou orientační podle půdorysu.",
   "gallery": [
    {
     "url": "galerie/viz-dum.jpg",
     "thumb": "galerie/mini-viz-dum.jpg",
-    "title": "Řadové domy Na Vinici – zahradní strana",
+    "title": "Rodinné byty Na Vinici – zahradní strana",
     "kind": "visualization",
     "note": "Vizualizace FD Studia podle projektové dokumentace – návrh, ne fotka hotové stavby"
    },
@@ -3089,7 +3089,7 @@
    "href": "tel:+420603924650"
   },
   "intro": {
-   "subtitle": "Valtice · řadový dům 4+kk · 95 m² · zahrada 115 m²",
+   "subtitle": "Valtice · rodinný byt 4+kk · 95 m² · zahrada 115 m²",
    "text": "3D model podle projektové dokumentace – dům se teprve bude stavět, fotky zatím nejsou. Nábytek ukáže přepínač Zařízený (ilustrační zařízení)."
   },
   "outro": {
@@ -3097,14 +3097,14 @@
    "text": "Dům se teprve bude stavět – rádi vám ukážeme projekt i pozemek osobně. Ozvěte se Danielu Zajíčkovi."
   },
   "favicon": "branding/favicon.png",
-  "pageTitle": "Na Vinici · jednotka 1 · 3D prohlídka",
-  "description": "3D prohlídka jednotky 1 novostavby řadových domů Na Vinici ve Valticích: dvě podlaží, zahrada s terasou, prázdný i zařízený stav. Model podle projektové dokumentace.",
+  "pageTitle": "Na Vinici · byt 1 · 3D prohlídka",
+  "description": "3D prohlídka bytu 1 novostavby rodinných bytů Na Vinici ve Valticích: dvě podlaží, zahrada s terasou, prázdný i zařízený stav. Model podle projektové dokumentace.",
   "ogImage": "branding/og.jpg",
   "shortName": "Na Vinici"
  },
  "exterior": {
   "version": 1,
-  "label": "Řadový dům Na Vinici",
+  "label": "Rodinné byty Na Vinici",
   "placement": {
    "position": [
     0,
@@ -3261,7 +3261,7 @@
   "views": [
    {
     "id": "jednotka",
-    "label": "Jednotka 1",
+    "label": "Byt 1",
     "target": [
      2.102,
      2.06,

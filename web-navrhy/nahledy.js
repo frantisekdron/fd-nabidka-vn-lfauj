@@ -22,7 +22,7 @@ function device(phone){
 $('#desktop').addEventListener('click',()=>device(false));$('#phone').addEventListener('click',()=>device(true));
 $$('[data-house]').forEach((btn,i)=>btn.addEventListener('click',()=>{
  $$('[data-house]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
- $('#floor-area').textContent=houses[i][0]+' m²';$('#garden-area').textContent=houses[i][1]+' m²';$('#house-name').textContent='Dům '+(i+1)+'.';
+ $('#floor-area').textContent=houses[i][0]+' m²';$('#garden-area').textContent=houses[i][1]+' m²';$('#house-name').textContent='Byt ' +(i+1)+'.';
  const pick=$('[data-inquiry]',$('#mock-b'));pick.value=String(i+1);pick.dispatchEvent(new Event('change'));
 }));
 $$('.compare').forEach(cmp=>{
@@ -36,7 +36,7 @@ $$('.homes-section').forEach(block=>{
   selected=selected.includes(id) ? selected.filter(i=>i!==id) : [...selected.slice(-1),id];
   $$('[data-compare-house]',block).forEach(b=>b.setAttribute('aria-pressed',String(selected.includes(Number(b.dataset.compareHouse)))));
   const pair=[...selected].sort();
-  $('[data-selection-text]',block).textContent=pair.map(i=>'Dům '+(i+1)).join(' a ') || 'žádný dům';
+  $('[data-selection-text]',block).textContent=pair.map(i=>'Byt ' +(i+1)).join(' a ') || 'žádný byt';
   const result=$('[data-selection-result]',block);
   if(pair.length<2){result.textContent='Vyberte dva domy pro porovnání.';return}
   const [a,b]=pair.map(i=>houses[i]);
@@ -74,8 +74,8 @@ $$('.locality-section').forEach(block=>{
 $$('.contact-section').forEach(block=>{
  const choice=$('[data-inquiry]',block),link=$('[data-inquiry-link]',block);
  function update(){
-  const v=choice.value;const name=v==='projekt'?'projekt Na Vinici':'dům '+v;
-  link.innerHTML=(v==='projekt'?'Napsat o projektu':'Napsat o domě '+v)+' <span>↗</span>';
+  const v=choice.value;const name=v==='projekt'?'projekt Na Vinici':'byt '+v;
+  link.innerHTML=(v==='projekt'?'Napsat o projektu':'Napsat o bytu '+v)+' <span>↗</span>';
   link.href='mailto:daniel.zajicek@bcas.cz?subject='+encodeURIComponent('Na Vinici – '+name)+'&body='+encodeURIComponent('Dobrý den, pane Zajíčku,\n\nmám zájem o '+name+' ve Valticích. Prosím o více informací.\n\nDěkuji.');
  }
  choice.addEventListener('change',update);update();

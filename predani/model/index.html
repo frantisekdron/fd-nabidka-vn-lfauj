@@ -82,13 +82,13 @@
 </head>
 <body>
 <div class="nacitani" id="nacitani"><div><img src="logo_svetle.png" alt="Na Vinici"><p id="nacitaniText">Načítáme 3D model…</p></div></div>
-<div class="hlava"><svg viewBox="0 0 60 34" width="46" height="26" aria-hidden="true"><path d="M6 20 A24 17 0 0 1 54 20" fill="none" stroke="#C8A15A" stroke-width="2.4"/><path d="M20 32 L26 22 M29 32 L35 22 M38 32 L44 22" stroke="#C8A15A" stroke-width="2.4" stroke-linecap="round"/></svg><div><div class="t">Na Vinici</div><div class="s">Valtice · 3 rodinné domy v řadě</div></div></div>
+<div class="hlava"><svg viewBox="0 0 60 34" width="46" height="26" aria-hidden="true"><path d="M6 20 A24 17 0 0 1 54 20" fill="none" stroke="#C8A15A" stroke-width="2.4"/><path d="M20 32 L26 22 M29 32 L35 22 M38 32 L44 22" stroke="#C8A15A" stroke-width="2.4" stroke-linecap="round"/></svg><div><div class="t">Na Vinici</div><div class="s">Valtice · 3 rodinné byty</div></div></div>
 <div class="panel">
   <button class="btn orbit-jen" id="btnChuze" type="button">Projít se po pozemku</button>
   <button class="btn chuze-jen" id="btnZpet" type="button">Pohled z výšky</button>
   <button class="btn on" id="btnOkoli" type="button">Okolí</button>
   <button class="btn on" id="btnZahrada" type="button">Zahrady (návrh)</button>
-  <button class="btn orbit-jen" id="btnStitky" type="button">Domy</button>
+  <button class="btn orbit-jen" id="btnStitky" type="button">Byty</button>
 </div>
 <div class="kompas" id="kompas"><i></i><b>S</b></div>
 <div class="joy" id="joy"><span></span></div>
@@ -381,7 +381,7 @@ function stitek(el, pos, minD = 0, maxD = 1e9) { document.body.appendChild(el); 
 for (const j of JEDNOTKY) {
   const b = BYTY[j.c];
   const el = document.createElement('div'); el.className = 'stitek orbit-stitek';
-  el.innerHTML = `<div class="c">${j.c}</div><div class="i">Dům ${j.c}<small>${b.plocha} · zahrada ${b.zahrada}</small>${b.url ? '<em class="p3d">● 3D prohlídka – vstoupit</em>' : ''}</div>`;
+  el.innerHTML = `<div class="c">${j.c}</div><div class="i">Byt ${j.c}<small>${b.plocha} · zahrada ${b.zahrada}</small>${b.url ? '<em class="p3d">● 3D prohlídka – vstoupit</em>' : ''}</div>`;
   el.addEventListener('click', () => (b.url ? otevriByt(j.c) : letKeVstupu(j.c)));
   stitek(el, W((j.X[0] + j.X[1]) / 2, (DUM.YSV + DUM.YJZ) / 2, 6.6), 0, 160);
 }
@@ -400,7 +400,7 @@ function postavVstupy() {
     if (!BYTY[c].url) { ring.material.color.set(0x8d867b); ring.material.opacity = 0.6; }
     scene.add(ring); kruhy.push({ ring, c });
     const el = document.createElement('div'); el.className = 'vstup' + (BYTY[c].url ? '' : ' ceka');
-    el.innerHTML = `<span class="dot"></span><span>${BYTY[c].url ? 'Vstoupit · dům ' + c : 'Dům ' + c}<small>${BYTY[c].url ? '3D prohlídka domu' : 'prohlídku připravujeme'}</small></span>`;
+    el.innerHTML = `<span class="dot"></span><span>${BYTY[c].url ? 'Vstoupit · byt ' + c : 'Byt ' + c}<small>${BYTY[c].url ? '3D prohlídka bytu' : 'prohlídku připravujeme'}</small></span>`;
     el.addEventListener('click', () => otevriByt(c));
     el.dataset.strana = 'sv';                           // vstup z ulice – jen při pohledu ze strany vchodů
     stitek(el, p.clone().add(new THREE.Vector3(0, 1.0, 0)), 0, 80).vstupni = true;
@@ -416,7 +416,7 @@ function postavVstupy() {
     if (!ma) { ring.material.color.set(0x8d867b); ring.material.opacity = 0.6; }
     scene.add(ring); kruhy.push({ ring, c: j.c, start: 'obyvak' }); terc(kruhy[kruhy.length - 1]);
     const el = document.createElement('div'); el.className = 'vstup' + (ma ? '' : ' ceka');
-    el.innerHTML = `<span class="dot"></span><span>${ma ? 'Vstoupit z terasy · dům ' + j.c : 'Dům ' + j.c}<small>${ma ? '3D prohlídka domu' : 'prohlídku připravujeme'}</small></span>`;
+    el.innerHTML = `<span class="dot"></span><span>${ma ? 'Vstoupit z terasy · byt ' + j.c : 'Byt ' + j.c}<small>${ma ? '3D prohlídka bytu' : 'prohlídku připravujeme'}</small></span>`;
     el.addEventListener('click', () => otevriByt(j.c, 'obyvak'));
     el.dataset.strana = 'jz';                           // vstup z terasy – jen při pohledu ze zahrad
     stitek(el, bod.clone().add(new THREE.Vector3(0, 1.0, 0)), 0, 80).vstupni = true;
@@ -425,7 +425,7 @@ function postavVstupy() {
 }
 function otevriByt(c, start = 'vstup') {
   const b = BYTY[c];
-  if (!b.url) { toast(`Prohlídku domu ${c} doplníme po schválení modelu domu a bytu.`); return; }
+  if (!b.url) { toast(`Prohlídku bytu ${c} doplníme.`); return; }
   const u = new URL(b.url, location.href);
   const z = new URL(location.href); z.hash = ''; z.searchParams.set('chuze', c);       // návrat z prohlídky = rovnou procházka před domem c
   u.searchParams.set('start', start); u.searchParams.set('zpet', z.toString()); u.searchParams.set('zpetText', 'Ven před dům');
@@ -451,7 +451,7 @@ let stav = 'orbit';                                     // orbit | prelet | chuz
 const hrac = { p: new THREE.Vector3(), yaw: 0, pitch: -0.05, cil: null };
 const ulozeno = { pos: new THREE.Vector3(), tgt: new THREE.Vector3() };
 let prelet = null;
-const NAP_O = DOTYK ? 'Otáčení jedním prstem · přiblížení dvěma prsty · ťukni na číslo domu' : 'Táhni myší = otáčení · kolečko = přiblížení · klikni na číslo domu';
+const NAP_O = DOTYK ? 'Otáčení jedním prstem · přiblížení dvěma prsty · ťukni na číslo bytu' : 'Táhni myší = otáčení · kolečko = přiblížení · klikni na číslo bytu';
 const NAP_C = DOTYK ? 'Joystick = chůze · táhni prstem = rozhlížení · ťukni na zem = dojdi tam' : 'W A S D / šipky = chůze · táhni myší = rozhlížení · klik na zem = dojdi tam';
 $('napoveda').textContent = NAP_O;
 const ray = new THREE.Raycaster();
@@ -554,7 +554,7 @@ function krok(dt) {
   for (const v of vstupniBody) { const d_ = Math.hypot(v.bod.x - hrac.p.x, v.bod.z - hrac.p.z); if (d_ < bd && Math.abs(v.bod.y + OCI - hrac.p.y) < 1.6) { bd = d_; blizko = v; } }
   const vb = $('velky');
   if (blizko) {
-    vb.innerHTML = BYTY[blizko.c].url ? `Vstoupit do domu ${blizko.c}${blizko.odkud}<small>3D prohlídka domu · ${BYTY[blizko.c].plocha}</small>` : `Dům ${blizko.c}<small>prohlídku připravujeme</small>`;
+    vb.innerHTML = BYTY[blizko.c].url ? `Vstoupit do bytu ${blizko.c}${blizko.odkud}<small>3D prohlídka bytu · ${BYTY[blizko.c].plocha}</small>` : `Byt ${blizko.c}<small>prohlídku připravujeme</small>`;
     vb.dataset.c = blizko.c; vb.dataset.start = blizko.start; vb.classList.add('vid');
   } else vb.classList.remove('vid');
 }

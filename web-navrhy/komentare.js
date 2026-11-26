@@ -31,9 +31,9 @@ oznac();
 // ------------------------------------------------ 3D model a prohlídky v okně přes celou stránku
 const ov = $('#tour-overlay'), fr = $('#tour-frame');
 const ZDROJ = { model: ['../predani/model/', 'Domy na pozemku ve 3D'],
-  1: ['../predani/prohlidka-1/?start=vstup', 'Dům 1 · 3D prohlídka'],
-  2: ['../predani/prohlidka-2/?start=vstup', 'Dům 2 · 3D prohlídka'],
-  3: ['../predani/prohlidka-3/?start=vstup', 'Dům 3 · 3D prohlídka'] };
+  1: ['../predani/prohlidka-1/?start=vstup', 'Byt 1 · 3D prohlídka'],
+  2: ['../predani/prohlidka-2/?start=vstup', 'Byt 2 · 3D prohlídka'],
+  3: ['../predani/prohlidka-3/?start=vstup', 'Byt 3 · 3D prohlídka'] };
 let odkud = null;
 function otevri(k, zHistorie) {
   const [url, nazev] = ZDROJ[k];
