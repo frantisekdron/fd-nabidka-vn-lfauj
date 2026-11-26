@@ -3128,12 +3128,12 @@
      {
       "url": "exterier/dum-j2-telefon-glb.webm",
       "tier": "phone",
-      "bytes": 1601264
+      "bytes": 1602508
      },
      {
       "url": "exterier/dum-j2-desktop-glb.webm",
       "tier": "desktop",
-      "bytes": 4604524
+      "bytes": 4594736
      }
     ],
     "apartmentParts": [
@@ -3150,7 +3150,7 @@
      {
       "url": "exterier/chuze-j2-telefon-glb.webm",
       "tier": "phone",
-      "bytes": 66668
+      "bytes": 69136
      }
     ]
    }
