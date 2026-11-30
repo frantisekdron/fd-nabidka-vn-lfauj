@@ -1218,14 +1218,16 @@
       "width": 2,
       "sill": 0,
       "height": 2.2,
-      "kind": "window"
+      "kind": "window",
+      "french": "b"
      },
      {
       "offset": 4.4965,
       "width": 2,
       "sill": 0,
       "height": 2.2,
-      "kind": "window"
+      "kind": "window",
+      "french": "a"
      }
     ],
     "surfaces": [
@@ -2167,7 +2169,11 @@
     "z": -5.582,
     "facing": "E",
     "size": 55,
-    "y": 1.05
+    "y": 1.05,
+    "video": "video/film.mp4",
+    "videoSd": "video/film-sd.mp4",
+    "poster": "video/film-poster.jpg",
+    "videoOnDemand": true
    }
   ],
   "furnishing": {
@@ -2198,21 +2204,8 @@
      "d": 0.92,
      "h": 0.8,
      "color": 15328216,
-     "variant": "noarm-r"
-    },
-    {
-     "id": "obyvak-pohovka-roh",
-     "kind": "sofa",
-     "roomId": "obyvak",
-     "x": 2.13,
-     "z": -6.003,
-     "facing": "S",
-     "w": 1.18,
-     "d": 0.91,
-     "h": 0.8,
-     "color": 15328216,
-     "variant": "noarm-l",
-     "decor": false
+     "variant": "corner-r",
+     "returnLength": 2.1
     },
     {
      "id": "obyvak-stolek",
@@ -2952,7 +2945,112 @@
   },
   "lawnColor": "#2b360a"
  },
- "photos": [],
+ "photos": [
+  {
+   "id": "viz-obyvak-celek",
+   "url": "fotky/viz-obyvak-celek.jpg",
+   "thumb": "fotky/mini-viz-obyvak-celek.jpg",
+   "roomId": "obyvak",
+   "position": [
+    4.388,
+    1.45,
+    -0.608
+   ],
+   "yaw": 29.58,
+   "pitch": 0,
+   "roll": 0,
+   "hfov": 76.0,
+   "offsetY": -0.0638,
+   "aspect": 1.7768,
+   "doors": {
+    "open": [],
+    "closed": []
+   },
+   "title": "Obývací pokoj s jídelnou",
+   "caption": "Obývací pokoj s jídelnou – vizualizace",
+   "illustration": {
+    "note": "Vizualizace FD Studia – ilustrační zařízení a výhled podle projektu, ne fotka hotového bytu."
+   }
+  },
+  {
+   "id": "viz-kuchyn-jidelna",
+   "url": "fotky/viz-kuchyn-jidelna.jpg",
+   "thumb": "fotky/mini-viz-kuchyn-jidelna.jpg",
+   "roomId": "kuchyn",
+   "position": [
+    1.0,
+    1.45,
+    -4.155
+   ],
+   "yaw": -120.62,
+   "pitch": 0,
+   "roll": 0,
+   "hfov": 72.0,
+   "offsetY": -0.1067,
+   "aspect": 1.7768,
+   "doors": {
+    "open": [],
+    "closed": []
+   },
+   "title": "Kuchyň a jídelna",
+   "caption": "Kuchyň a jídelna – vizualizace",
+   "illustration": {
+    "note": "Vizualizace FD Studia – ilustrační zařízení a výhled podle projektu, ne fotka hotového bytu."
+   }
+  },
+  {
+   "id": "viz-loznice",
+   "url": "fotky/viz-loznice.jpg",
+   "thumb": "fotky/mini-viz-loznice.jpg",
+   "roomId": "pokoj-15",
+   "position": [
+    4.783,
+    4.31,
+    -3.054
+   ],
+   "yaw": 119.96,
+   "pitch": 0,
+   "roll": 0,
+   "hfov": 78.0,
+   "offsetY": -0.1019,
+   "aspect": 1.7768,
+   "doors": {
+    "open": [],
+    "closed": []
+   },
+   "title": "Ložnice do zahrady",
+   "caption": "Ložnice do zahrady – vizualizace",
+   "illustration": {
+    "note": "Vizualizace FD Studia – ilustrační zařízení a výhled podle projektu, ne fotka hotového bytu."
+   }
+  },
+  {
+   "id": "viz-pokoj",
+   "url": "fotky/viz-pokoj.jpg",
+   "thumb": "fotky/mini-viz-pokoj.jpg",
+   "roomId": "pokoj-12",
+   "position": [
+    4.153,
+    4.31,
+    -4.555
+   ],
+   "yaw": 67.32,
+   "pitch": 0,
+   "roll": 0,
+   "hfov": 78.0,
+   "offsetY": -0.1211,
+   "aspect": 1.7809,
+   "doors": {
+    "open": [],
+    "closed": []
+   },
+   "title": "Pokoj do zahrady",
+   "caption": "Pokoj do zahrady – vizualizace",
+   "illustration": {
+    "note": "Vizualizace FD Studia – ilustrační zařízení a výhled podle projektu, ne fotka hotového bytu."
+   }
+  }
+ ],
  "lightmap": {
   "url": "lightmap/lightmap.json"
  },
@@ -3129,12 +3227,12 @@
      {
       "url": "exterier/dum-j2-telefon-glb.webm",
       "tier": "phone",
-      "bytes": 1621744
+      "bytes": 1609316
      },
      {
       "url": "exterier/dum-j2-desktop-glb.webm",
       "tier": "desktop",
-      "bytes": 6001252
+      "bytes": 5902580
      }
     ],
     "apartmentParts": [

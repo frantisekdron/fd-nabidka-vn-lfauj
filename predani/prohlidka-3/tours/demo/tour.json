@@ -1224,14 +1224,16 @@
       "width": 2,
       "sill": 0,
       "height": 2.2,
-      "kind": "window"
+      "kind": "window",
+      "french": "a"
      },
      {
       "offset": 2.1,
       "width": 2,
       "sill": 0,
       "height": 2.2,
-      "kind": "window"
+      "kind": "window",
+      "french": "b"
      }
     ],
     "surfaces": [
@@ -2209,21 +2211,8 @@
      "d": 0.92,
      "h": 0.8,
      "color": 15328216,
-     "variant": "noarm-l"
-    },
-    {
-     "id": "obyvak-pohovka-roh",
-     "kind": "sofa",
-     "roomId": "obyvak",
-     "x": 2.13,
-     "z": -7.355,
-     "facing": "N",
-     "w": 1.18,
-     "d": 0.91,
-     "h": 0.8,
-     "color": 15328216,
-     "variant": "noarm-r",
-     "decor": false
+     "variant": "corner-l",
+     "returnLength": 2.1
     },
     {
      "id": "obyvak-stolek",
@@ -2512,7 +2501,7 @@
      "parts": [
       "sink"
      ],
-     "sinkAt": -0.525
+     "sinkAt": -0.384
     },
     {
      "id": "kuchyn-lednice",
@@ -2968,12 +2957,121 @@
     "z": -7.776,
     "facing": "E",
     "size": 55,
-    "y": 1.05
+    "y": 1.05,
+    "video": "video/film.mp4",
+    "videoSd": "video/film-sd.mp4",
+    "poster": "video/film-poster.jpg",
+    "videoOnDemand": true
    }
   ],
   "lawnColor": "#2b360a"
  },
- "photos": [],
+ "photos": [
+  {
+   "id": "viz-obyvak-celek",
+   "url": "fotky/viz-obyvak-celek.jpg",
+   "thumb": "fotky/mini-viz-obyvak-celek.jpg",
+   "roomId": "obyvak",
+   "position": [
+    4.388,
+    1.45,
+    -12.75
+   ],
+   "yaw": 150.42,
+   "pitch": 0,
+   "roll": 0,
+   "hfov": 76.0,
+   "offsetY": -0.064,
+   "aspect": 1.7809,
+   "doors": {
+    "open": [],
+    "closed": []
+   },
+   "title": "Obývací pokoj s jídelnou",
+   "caption": "Obývací pokoj s jídelnou – vizualizace",
+   "illustration": {
+    "note": "Vizualizace FD Studia – ilustrační zařízení a výhled podle projektu, ne fotka hotového bytu."
+   }
+  },
+  {
+   "id": "viz-kuchyn-jidelna",
+   "url": "fotky/viz-kuchyn-jidelna.jpg",
+   "thumb": "fotky/mini-viz-kuchyn-jidelna.jpg",
+   "roomId": "kuchyn",
+   "position": [
+    1.0,
+    1.45,
+    -9.203
+   ],
+   "yaw": -59.38,
+   "pitch": 0,
+   "roll": 0,
+   "hfov": 72.0,
+   "offsetY": -0.1067,
+   "aspect": 1.7768,
+   "doors": {
+    "open": [],
+    "closed": []
+   },
+   "title": "Kuchyň a jídelna",
+   "caption": "Kuchyň a jídelna – vizualizace",
+   "illustration": {
+    "note": "Vizualizace FD Studia – ilustrační zařízení a výhled podle projektu, ne fotka hotového bytu."
+   }
+  },
+  {
+   "id": "viz-loznice",
+   "url": "fotky/viz-loznice.jpg",
+   "thumb": "fotky/mini-viz-loznice.jpg",
+   "roomId": "pokoj-13",
+   "position": [
+    4.783,
+    4.31,
+    -10.304
+   ],
+   "yaw": 60.04,
+   "pitch": 0,
+   "roll": 0,
+   "hfov": 73.929,
+   "offsetY": -0.1099,
+   "aspect": 1.7809,
+   "doors": {
+    "open": [],
+    "closed": []
+   },
+   "title": "Ložnice do zahrady",
+   "caption": "Ložnice do zahrady – vizualizace",
+   "illustration": {
+    "note": "Vizualizace FD Studia – ilustrační zařízení a výhled podle projektu, ne fotka hotového bytu."
+   }
+  },
+  {
+   "id": "viz-pokoj",
+   "url": "fotky/viz-pokoj.jpg",
+   "thumb": "fotky/mini-viz-pokoj.jpg",
+   "roomId": "pokoj-12",
+   "position": [
+    4.153,
+    4.31,
+    -8.803
+   ],
+   "yaw": 112.68,
+   "pitch": 0,
+   "roll": 0,
+   "hfov": 78.0,
+   "offsetY": -0.1209,
+   "aspect": 1.7768,
+   "doors": {
+    "open": [],
+    "closed": []
+   },
+   "title": "Pokoj do zahrady",
+   "caption": "Pokoj do zahrady – vizualizace",
+   "illustration": {
+    "note": "Vizualizace FD Studia – ilustrační zařízení a výhled podle projektu, ne fotka hotového bytu."
+   }
+  }
+ ],
  "lightmap": {
   "url": "lightmap/lightmap.json"
  },
@@ -3150,12 +3248,12 @@
      {
       "url": "exterier/dum-j3-telefon-glb.webm",
       "tier": "phone",
-      "bytes": 1621388
+      "bytes": 1609208
      },
      {
       "url": "exterier/dum-j3-desktop-glb.webm",
       "tier": "desktop",
-      "bytes": 6000180
+      "bytes": 5902308
      }
     ],
     "apartmentParts": [
