@@ -23,29 +23,29 @@
    {
     "id": "1pp",
     "image": {
-     "url": "pudorys-1pp.jpg"
+     "url": "pudorys-web-1pp.png"
     },
     "imageTransform": {
      "position": [
-      4.75,
-      -10.05
+      3.6245,
+      -9.9767
      ],
      "rotationDeg": 0,
-     "scale": 0.005
+     "scale": 0.00625
     }
    },
    {
     "id": "1np",
     "image": {
-     "url": "pudorys-1np.jpg"
+     "url": "pudorys-web-1np.png"
     },
     "imageTransform": {
      "position": [
-      4.75,
-      -10.05
+      4.751,
+      -9.9767
      ],
      "rotationDeg": 0,
-     "scale": 0.005
+     "scale": 0.00625
     }
    }
   ]
@@ -2970,7 +2970,8 @@
     "size": 55,
     "y": 1.05
    }
-  ]
+  ],
+  "lawnColor": "#2b360a"
  },
  "photos": [],
  "lightmap": {
@@ -3149,12 +3150,12 @@
      {
       "url": "exterier/dum-j3-telefon-glb.webm",
       "tier": "phone",
-      "bytes": 1602608
+      "bytes": 1621388
      },
      {
       "url": "exterier/dum-j3-desktop-glb.webm",
       "tier": "desktop",
-      "bytes": 4593700
+      "bytes": 6000180
      }
     ],
     "apartmentParts": [
@@ -3571,7 +3572,13 @@
      "label": "Vstupní dveře"
     }
    ]
-  }
+  },
+  "overview": [
+   "dum-fasady",
+   "zahrady",
+   "stromy",
+   "budovy-steny"
+  ]
  },
  "backdrop": {
   "url": "vyhled/vyhled.json"

@@ -23,29 +23,29 @@
    {
     "id": "1pp",
     "image": {
-     "url": "pudorys-1pp.jpg"
+     "url": "pudorys-web-1pp.png"
     },
     "imageTransform": {
      "position": [
-      4.7531,
-      3.5048
+      3.6245,
+      3.4768
      ],
      "rotationDeg": 0,
-     "scale": 0.0065505
+     "scale": 0.00625
     }
    },
    {
     "id": "1np",
     "image": {
-     "url": "pudorys-1np.jpg"
+     "url": "pudorys-web-1np.png"
     },
     "imageTransform": {
      "position": [
-      4.7531,
-      3.5048
+      4.751,
+      3.4768
      ],
      "rotationDeg": 0,
-     "scale": 0.0065505
+     "scale": 0.00625
     }
    }
   ]
@@ -890,11 +890,11 @@
       7
      ],
      [
-      7.854,
+      5.15,
       7
      ],
      [
-      7.854,
+      5.15,
       9.53
      ],
      [
@@ -1535,21 +1535,6 @@
     "thickness": 0.151,
     "exterior": false,
     "openings": []
-   },
-   {
-    "id": "p-oporna",
-    "level": "1pp",
-    "a": [
-     8.004,
-     7
-    ],
-    "b": [
-     8.004,
-     9.53
-    ],
-    "thickness": 0.3,
-    "exterior": true,
-    "openings": []
    }
   ],
   "switches": [
@@ -1696,11 +1681,24 @@
      9.53
     ],
     "b": [
-     7.854,
+     5.15,
      9.53
     ],
     "h": 1.6,
     "style": "fence"
+   },
+   {
+    "level": "1pp",
+    "a": [
+     5.15,
+     7.0
+    ],
+    "b": [
+     5.15,
+     9.53
+    ],
+    "h": 1.0,
+    "style": "none"
    }
   ],
   "stairs": [
@@ -2959,7 +2957,8 @@
      "label": "Sednout si na gauč"
     }
    ]
-  }
+  },
+  "lawnColor": "#2b360a"
  },
  "photos": [],
  "lightmap": {
@@ -3138,12 +3137,12 @@
      {
       "url": "exterier/dum-j1-telefon-glb.webm",
       "tier": "phone",
-      "bytes": 1603476
+      "bytes": 1623300
      },
      {
       "url": "exterier/dum-j1-desktop-glb.webm",
       "tier": "desktop",
-      "bytes": 4594652
+      "bytes": 6001664
      }
     ],
     "apartmentParts": [
@@ -3560,7 +3559,13 @@
      "label": "Vstupní dveře"
     }
    ]
-  }
+  },
+  "overview": [
+   "dum-fasady",
+   "zahrady",
+   "stromy",
+   "budovy-steny"
+  ]
  },
  "backdrop": {
   "url": "vyhled/vyhled.json"
