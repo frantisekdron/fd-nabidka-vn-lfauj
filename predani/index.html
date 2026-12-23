@@ -177,19 +177,36 @@ Kliknutím vizualizaci zvětšíte a můžete listovat; stáhnout ji jde v galer
 </div></div>
 <div class="vmodal" id="vmodal"><div class="box"><button class="x" id="vx" aria-label="Zavřít">✕</button><iframe id="vfr" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>
 
+<style>
+  #fbvyber{position:fixed;left:22px;bottom:76px;z-index:99;display:none;max-width:min(360px,calc(100vw - 24px));background:#0e1310;color:var(--green);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:500 13px/1.45 Inter,sans-serif;box-shadow:0 12px 30px -8px rgba(0,0,0,.7)}
+  #fbvyber.on{display:block}
+  #fbvyber.err{color:#f0b59f;border-color:#e08a6a}
+  #fbvyber a,.cm .st a{color:var(--gold-soft)}
+  #fbvyber button{background:none;border:0;padding:0;color:var(--gold-soft);font:inherit;text-decoration:underline;cursor:pointer}
+  @media(max-width:860px){#fbvyber{left:12px;bottom:62px}}
+</style>
+<div id="fbvyber" role="status"></div>
 <script>
 (function(){
-  var TOPIC='fd-nabidky-48c2f0103d78', OFFER='Valtice · předání podkladů', EXPIRES='2027-03-31';
+  var KANAL='nabidky', SCHRANKA='https://script.google.com/macros/s/AKfycbwx-6KRlPfW48vY2iNDpIjnICmi3XqZI6yuV7VwgwmaAY8zRJ_DgO7Ccs6GdDlCsReN/exec', OFFER='Valtice · předání podkladů', EXPIRES='2027-03-31';
   var KEY='fdn:'+location.pathname, q=new URLSearchParams(location.search), me=q.has('fd');
-  if(new Date()>new Date(EXPIRES+'T00:00:00')){
+  if(new Date()>new Date(EXPIRES+'T23:59:59')){   // stránka píše „platí do“, tak platí celý ten den
     document.body.innerHTML='<div class="expired"><div><div class="eyebrow" style="display:inline-block">FrantišekDron</div><h1>Platnost odkazu skončila</h1><p>Napište nám a pošleme aktuální nabídku: honza@frantisekdron.cz · +420 723 707 958</p></div></div>';
     return;
   }
   var st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-  function ping(title,msg,tags){
-    return fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:TOPIC,title:title,message:msg,tags:tags||[],click:location.origin+location.pathname})});
+  // Odeslání do naší schránky. Splní se, až když schránka potvrdí uložení. Stejné id podruhé = tatáž zpráva,
+  // takže po výpadku jde poslat znovu a nic se nezdvojí. Bez vlastních hlaviček (Google je z cizí stránky nepustí).
+  function nid(){try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)}}
+  function ping(title,msg,tags,id,cas,odchod){
+    var c,t,o={method:'POST',credentials:'omit',body:JSON.stringify({kanal:KANAL,id:id||nid(),title:title,message:msg,tags:tags||[],click:location.origin+location.pathname,cas:cas||0})};
+    if(odchod) o.keepalive=true;
+    else if(window.AbortController){c=new AbortController();o.signal=c.signal;t=setTimeout(function(){c.abort()},30000);}
+    return fetch(SCHRANKA,o).then(function(r){return r.json()}).then(function(j){clearTimeout(t);if(!j||j.ok!==true) throw new Error(j&&j.chyba||'odmitnuto');return j},function(e){clearTimeout(t);throw e});
   }
+  function mail(txt){return '<a href="mailto:honza@frantisekdron.cz?subject='+encodeURIComponent(OFFER)+'&body='+encodeURIComponent(txt)+'">Pošlete nám to e-mailem</a>'}
+  function hlaska(html,cls,ms){var el=document.getElementById('fbvyber');if(!el) return;clearTimeout(el._t);el.innerHTML=html;el.className='on'+(cls?' '+cls:'');if(ms) el._t=setTimeout(function(){el.className=''},ms)}
   function dev(){var u=navigator.userAgent;return (/iPhone|iPad/.test(u)?'iPhone/iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'jiné')+(/Mobi/.test(u)?', mobil':'')}
   // zaškrtávátka — každá změna se nám odešle sama (5 s po posledním kliknutí, při zavření stránky hned)
   st.ticks=st.ticks||{};
@@ -202,11 +219,14 @@ Kliknutím vizualizaci zvětšíte a můžete listovat; stáhnout ji jde v galer
   });
   function ticked(){return Object.keys(st.ticks).filter(function(k){return st.ticks[k]})}
   function tickMsg(){var t=ticked(); return 'Zaškrtnuto: '+(t.length?t.join(', '):'nic');}
-  function sendTicks(beacon){
-    timer=null; var m=tickMsg(); if(m===st.sentTicks) return;
-    var body=JSON.stringify({topic:TOPIC,title:OFFER+' · zaškrtnutí',message:m,tags:['ballot_box_with_check'],click:location.origin+location.pathname});
-    if(beacon&&navigator.sendBeacon){ if(navigator.sendBeacon('https://ntfy.sh/',body)){st.sentTicks=m;save();} return; }
-    fetch('https://ntfy.sh/',{method:'POST',body:body}).then(function(r){if(r.ok){st.sentTicks=m;save();}}).catch(function(){});
+  // st.doslo = poslední výběr, který schránka potvrdila; st.ceka = výběr, u kterého potvrzení chybí (pošle se znovu i příště)
+  function sendTicks(odchod){
+    timer=null; var m=tickMsg(); if(m===st.doslo&&!st.ceka) return;
+    if(!st.ceka||st.ceka.m!==m){st.ceka={m:m,id:nid(),cas:Date.now()};save();}
+    var c=st.ceka;
+    return ping(OFFER+' · zaškrtnutí'+(c.dosl?' (doposláno po výpadku)':''),m,['ballot_box_with_check'],c.id,c.cas,odchod===true).then(function(){
+      st.doslo=m; if(st.ceka&&st.ceka.id===c.id) delete st.ceka; save(); hlaska('Váš výběr máme ✓','',4000); return true;
+    }).catch(function(){hlaska('Váš výběr se k nám nedostal. '+mail(m)+'.','err'); return false});
   }
   addEventListener('pagehide',function(){ if(timer){clearTimeout(timer);sendTicks(true);} });
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'&&timer){clearTimeout(timer);sendTicks(true);} });
@@ -218,14 +238,27 @@ Kliknutím vizualizaci zvětšíte a můžete listovat; stáhnout ji jde v galer
   ta.value=st.text||''; nm.value=st.name||'';
   ta.addEventListener('input',function(){st.text=ta.value;save()}); nm.addEventListener('input',function(){st.name=nm.value;save()});
   sum();
+  // Co se minule nedoručilo, pošle se samo. Výběr z doby výpadku (16.–22. 12. 2026) poznáme podle toho, že u něj chybí st.doslo.
+  // Rozepsaný komentář sám neposíláme, jen ho připomeneme (až po hlášce o výběru, ať se nepřekryjí).
+  function pripomen(){
+    if(!ta.value.trim()||st.sent) return;
+    hlaska('Máte tu komentář, který k nám ještě nedošel. <button type="button">Otevřít</button>');
+    document.querySelector('#fbvyber button').addEventListener('click',function(){document.getElementById('fbvyber').className='';document.getElementById('fbgo').click()});
+  }
+  if(!me){
+    if(boxes.length&&!st.ceka&&st.doslo===undefined&&(ticked().length||(st.sentTicks&&st.sentTicks!=='Zaškrtnuto: nic'))){st.ceka={m:tickMsg(),id:nid(),cas:0,dosl:1};save();}
+    if(boxes.length&&st.ceka) sendTicks().then(function(ok){if(ok) setTimeout(pripomen,4500)});
+    else pripomen();
+  }
   document.getElementById('fbsend').addEventListener('click',function(){
     var b=this, s=document.getElementById('fbst'), t=ticked();
     if(!ta.value.trim()&&!t.length){s.className='st err';s.textContent='Napište komentář, nebo něco zaškrtněte.';return}
     var msg=(ta.value.trim()?'Komentář: '+ta.value.trim()+'\n':'')+(boxes.length?tickMsg()+'\n':'')+(nm.value.trim()?'Od: '+nm.value.trim():'');
     b.disabled=true; s.className='st'; s.textContent='Odesílám…'; clearTimeout(timer); timer=null;
-    ping(OFFER+' · komentář klienta',msg.trim(),['speech_balloon']).then(function(r){
-      if(!r.ok) throw 0; s.textContent='Odesláno, díky. Ozveme se.'; st.sent=new Date().toISOString(); st.sentTicks=tickMsg(); save();
-    }).catch(function(){s.className='st err';s.textContent='Nepodařilo se odeslat. Napište prosím na honza@frantisekdron.cz.'}).finally(function(){b.disabled=false});
+    msg=msg.trim(); if(!st.kom||st.kom.m!==msg){st.kom={m:msg,id:nid()};save();}   // druhý pokus se stejným textem má stejné id
+    ping(OFFER+' · komentář klienta',msg,['speech_balloon'],st.kom.id).then(function(){
+      s.textContent='Odesláno, díky. Ozveme se.'; st.sent=new Date().toISOString(); st.doslo=tickMsg(); delete st.ceka; delete st.kom; save();
+    }).catch(function(e){s.className='st err';s.innerHTML=(e.message==='velke'?'Komentář je moc dlouhý na jedno odeslání. ':'Nepodařilo se odeslat, text tu zůstal. ')+mail(msg)+' (honza@frantisekdron.cz).'}).then(function(){b.disabled=false});
   });
   var cm=document.getElementById('cm');
   document.getElementById('fbgo').addEventListener('click',function(){cm.classList.add('on');setTimeout(function(){ta.focus()},50)});
@@ -235,7 +268,7 @@ Kliknutím vizualizaci zvětšíte a můžete listovat; stáhnout ji jde v galer
   // Franta 26. 11. 2026: otevření hlásit jen za člověka, ne za roboty (kontroly odkazů v e-mailu, náhledy).
   // Robot = webdriver/headless/bot v UA, nulové okno, bez jazyků. Člověk = stránka viditelná ≥ 5 s + skutečný pohyb
   // (posun ≥ 150 px, dotyk, klik, klávesa, aspoň 3 pohyby myši). Teprve pak se pošle „nabídka otevřena · člověk“ se signály.
-  if(!me&&!st.opened){
+  if(!me&&st.opened!==2){                                 // 2 = schránka otevření potvrdila
     var ua=navigator.userAgent||'', robot=navigator.webdriver||/Headless|bot|crawl|spider|slurp|preview|Lighthouse|PhantomJS|python|curl|wget/i.test(ua)
       ||!(navigator.languages&&navigator.languages.length)||(window.outerWidth===0&&window.outerHeight===0)||screen.width<200;
     if(!robot){
@@ -246,9 +279,9 @@ Kliknutím vizualizaci zvětšíte a můžete listovat; stáhnout ji jde v galer
       function zkus(co){
         if(hotovo) return; if(co&&!akce) akce=co;
         if(!akce||viditelne()<5000) return;
-        hotovo=true; st.opened=1; save();
+        hotovo=true;
         var br=/Edg\//.test(ua)?'Edge':/OPR\//.test(ua)?'Opera':/Firefox\//.test(ua)?'Firefox':/CriOS|Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'jiný';
-        ping(OFFER+' · nabídka otevřena · člověk','Někdo otevřel webovou nabídku ('+dev()+', '+br+').\nSignály: '+akce+' · po '+Math.round((Date.now()-t0)/1000)+' s · jazyk '+(navigator.language||'?')+' · pásmo '+(tz||'?')+' · obrazovka '+screen.width+'×'+screen.height,['eyes']).catch(function(){});
+        ping(OFFER+' · nabídka otevřena · člověk','Někdo otevřel webovou nabídku ('+dev()+', '+br+').\nSignály: '+akce+' · po '+Math.round((Date.now()-t0)/1000)+' s · jazyk '+(navigator.language||'?')+' · pásmo '+(tz||'?')+' · obrazovka '+screen.width+'×'+screen.height,['eyes']).then(function(){st.opened=2;save()}).catch(function(){});
       }
       addEventListener('scroll',function(){ if((window.scrollY||document.documentElement.scrollTop)>150) zkus('posun stránky'); },{passive:true});
       addEventListener('touchstart',function(){zkus('dotyk')},{passive:true});
@@ -271,6 +304,32 @@ Kliknutím vizualizaci zvětšíte a můžete listovat; stáhnout ji jde v galer
 })();
 </script>
 
+<script>/* Odeslání do naší schránky (nabidky/_web/schranka/, od 22. 12. 2026 místo ntfy.sh, které zprávy z webů nebere).
+   fdPosli(kanál, {title, message, tags, click, id, cas}, odchod) splní slib, až když schránka potvrdí uložení, jinak skončí chybou.
+   Druhý pokus se stejným textem má stejné id, takže se u nás nic nezdvojí. Bez vlastních hlaviček, Google je z cizí stránky nepustí.
+   fdHlaska(věta, text) ukáže klientovi, že se něco nedostalo k nám, a nabídne mu e-mail; fdHlaska() ji schová. */
+(function(){
+  var ADRESA='https://script.google.com/macros/s/AKfycbwx-6KRlPfW48vY2iNDpIjnICmi3XqZI6yuV7VwgwmaAY8zRJ_DgO7Ccs6GdDlCsReN/exec', ceka={};
+  function nid(){try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)}}
+  window.fdPosli=function(kanal,z,odchod){
+    var k=JSON.stringify([kanal,z.title,z.message]), id=z.id||ceka[k]||(ceka[k]=nid()), c, t;
+    var o={method:'POST',credentials:'omit',body:JSON.stringify({kanal:kanal,id:id,title:z.title||'',message:z.message,tags:z.tags||[],click:z.click||location.origin+location.pathname,cas:z.cas||0})};
+    if(odchod) o.keepalive=true;
+    else if(window.AbortController){c=new AbortController();o.signal=c.signal;t=setTimeout(function(){c.abort()},30000);}
+    return fetch(ADRESA,o).then(function(r){return r.json()}).then(function(j){clearTimeout(t);if(!j||j.ok!==true) throw new Error(j&&j.chyba||'odmitnuto');delete ceka[k];return {ok:true,id:id}},function(e){clearTimeout(t);throw e});
+  };
+  window.fdPosli.relace=nid().slice(0,13);
+  window.fdHlaska=function(veta,text){
+    var el=document.getElementById('fd-hlaska'), a;
+    if(!veta){if(el) el.style.display='none';return}
+    if(!el){el=document.createElement('div');el.id='fd-hlaska';el.setAttribute('role','status');document.body.appendChild(el);
+      el.style.cssText='position:fixed;left:12px;bottom:72px;z-index:99;max-width:min(360px,calc(100vw - 24px));background:#0e1310;color:#f0b59f;border:1px solid #e08a6a;border-radius:10px;padding:10px 14px;font:500 13px/1.45 Inter,system-ui,sans-serif;box-shadow:0 12px 30px -8px rgba(0,0,0,.7)';}
+    el.textContent=veta+' ';el.style.display='block';
+    a=document.createElement('a');a.textContent='Poslat e-mailem';a.style.color='#e6cf9a';
+    a.href='mailto:honza@frantisekdron.cz?subject='+encodeURIComponent(document.title)+'&body='+encodeURIComponent(text||'');el.appendChild(a);
+  };
+})();
+</script>
 <script>(function(){
 var TOPIC='fd-nabidky-48c2f0103d78', TIT='Valtice · předání podkladů · komentář: ', KEY='fdkom:'+location.pathname, moje=[];
 try{moje=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
@@ -288,7 +347,7 @@ document.querySelectorAll('.kom').forEach(function(k){
   k.querySelector('.ks').addEventListener('click',function(){var b=this, ta=k.querySelector('textarea'), st=k.querySelector('.kst'), t=ta.value.trim();
     if(!t){st.className='kst err';st.textContent='Napište prosím připomínku.';return}
     b.disabled=true;st.className='kst';st.textContent='Odesílám…';
-    fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:TOPIC,title:TIT+k.dataset.s,message:t,tags:['speech_balloon'],click:location.origin+location.pathname})})
+    fdPosli('nabidky',{title:TIT+k.dataset.s,message:t,tags:['speech_balloon'],click:location.origin+location.pathname})
     .then(function(r){if(!r.ok)throw 0;moje.push({s:k.dataset.s,t:t,c:Date.now()});ul();ta.value='';st.textContent='Odesláno, děkujeme.';kresli()})
     .catch(function(){st.className='kst err';st.textContent='Nepodařilo se odeslat, napište prosím na honza@frantisekdron.cz.'})
     .finally(function(){b.disabled=false})});

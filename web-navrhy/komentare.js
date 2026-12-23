@@ -1,3 +1,28 @@
+/* Odeslání do naší schránky (nabidky/_web/schranka/, od 22. 12. 2026 místo ntfy.sh, které zprávy z webů nebere).
+   fdPosli(kanál, {title, message, tags, click, id, cas}, odchod) splní slib, až když schránka potvrdí uložení, jinak skončí chybou.
+   Druhý pokus se stejným textem má stejné id, takže se u nás nic nezdvojí. Bez vlastních hlaviček, Google je z cizí stránky nepustí.
+   fdHlaska(věta, text) ukáže klientovi, že se něco nedostalo k nám, a nabídne mu e-mail; fdHlaska() ji schová. */
+(function(){
+  var ADRESA='https://script.google.com/macros/s/AKfycbwx-6KRlPfW48vY2iNDpIjnICmi3XqZI6yuV7VwgwmaAY8zRJ_DgO7Ccs6GdDlCsReN/exec', ceka={};
+  function nid(){try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)}}
+  window.fdPosli=function(kanal,z,odchod){
+    var k=JSON.stringify([kanal,z.title,z.message]), id=z.id||ceka[k]||(ceka[k]=nid()), c, t;
+    var o={method:'POST',credentials:'omit',body:JSON.stringify({kanal:kanal,id:id,title:z.title||'',message:z.message,tags:z.tags||[],click:z.click||location.origin+location.pathname,cas:z.cas||0})};
+    if(odchod) o.keepalive=true;
+    else if(window.AbortController){c=new AbortController();o.signal=c.signal;t=setTimeout(function(){c.abort()},30000);}
+    return fetch(ADRESA,o).then(function(r){return r.json()}).then(function(j){clearTimeout(t);if(!j||j.ok!==true) throw new Error(j&&j.chyba||'odmitnuto');delete ceka[k];return {ok:true,id:id}},function(e){clearTimeout(t);throw e});
+  };
+  window.fdPosli.relace=nid().slice(0,13);
+  window.fdHlaska=function(veta,text){
+    var el=document.getElementById('fd-hlaska'), a;
+    if(!veta){if(el) el.style.display='none';return}
+    if(!el){el=document.createElement('div');el.id='fd-hlaska';el.setAttribute('role','status');document.body.appendChild(el);
+      el.style.cssText='position:fixed;left:12px;bottom:72px;z-index:99;max-width:min(360px,calc(100vw - 24px));background:#0e1310;color:#f0b59f;border:1px solid #e08a6a;border-radius:10px;padding:10px 14px;font:500 13px/1.45 Inter,system-ui,sans-serif;box-shadow:0 12px 30px -8px rgba(0,0,0,.7)';}
+    el.textContent=veta+' ';el.style.display='block';
+    a=document.createElement('a');a.textContent='Poslat e-mailem';a.style.color='#e6cf9a';
+    a.href='mailto:honza@frantisekdron.cz?subject='+encodeURIComponent(document.title)+'&body='+encodeURIComponent(text||'');el.appendChild(a);
+  };
+})();
 // Na Vinici · návrhy webu: karty návrhů, 3D prohlídky v okně, připomínky a výběr návrhu (bez účtu).
 // Připomínky a výběr jdou přes ntfy (stejné téma jako předání) → náš inbox → Telegram Franty a zpět do odpovedi.json.
 (() => {
@@ -9,9 +34,7 @@ const ODKAZ = location.origin + location.pathname;
 const NAZEV = { a: 'A · Z ulice', b: 'B · Ze zahrady', c: 'C · Z nadhledu', vse: 'všechny návrhy' };
 const KEY = 'fdkom:' + location.pathname;
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const posli = (title, message, tags) => fetch('https://ntfy.sh/', { method: 'POST',
-  body: JSON.stringify({ topic: TOPIC, title, message, tags: tags || [], click: ODKAZ }) })
-  .then((r) => { if (!r.ok) throw new Error(r.status); return r; });
+const posli = (title, message, tags) => fdPosli('nabidky', { title, message, tags: tags || [], click: ODKAZ });
 
 // ------------------------------------------------ karty návrhů → záložka + delší náhled
 const viewer = $('.viewer');

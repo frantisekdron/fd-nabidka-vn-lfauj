@@ -19,8 +19,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
-          if [[ "$(date -u +%F)" < "2027-03-31" ]]; then echo "Nabídka platí do 2027-03-31"; exit 0; fi
-          if grep -q "Platnost odkazu skončila" index.html 2>/dev/null; then echo "Už smazáno"; else
+          if [[ ! "$(date -u +%F)" > "2027-03-31" ]]; then echo "Nabídka platí do 2027-03-31"; exit 0; fi
+          if grep -q "Aktuální nabídku pošleme rádi znovu" index.html 2>/dev/null; then echo "Už smazáno"; else
           mkdir ../site && cp -r .github ../site/ && cd ../site
           cat > index.html <<'HTML'
           <!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FrantišekDron</title>
