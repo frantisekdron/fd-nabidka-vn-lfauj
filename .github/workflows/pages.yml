@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -21,6 +22,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - run: sleep 25   # od 12/2026 GitHub nahraný soubor chvíli nevidí a nasazení skončí na „No artifacts named github-pages“
       - uses: actions/deploy-pages@v4
         with:
           timeout: 2400000
